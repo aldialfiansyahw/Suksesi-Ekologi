@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Speech-to-Text Suksesi Ekologis - Media Pembelajaran Biologi Inklusif</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7f5;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+        .header {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        /* =========================
+           CONTAINER & CARD
+        ========================= */
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            color: #15803d;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        /* =========================
+           VIDEO CONTAINER
+        ========================= */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #222;
+            margin-bottom: 20px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+        .youtube-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #ef3030;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 25px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .youtube-button:hover {
+            background: #d52626;
+            transform: translateY(-2px);
+        }
+
+        .transcript-button {
+            display: block;
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 12px;
+            background: #15803d;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .transcript-button:hover {
+            background: #166534;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           AKSESIBILITAS
+        ========================= */
+        .accessibility {
+            background: #fff8dc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 6px solid #f59e0b;
+        }
+
+        .accessibility h3 {
+            margin-top: 0;
+            color: #172554;
+            font-size: 22px;
+        }
+
+        .accessibility p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .accessibility p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* =========================
+           TRANSKRIP & INTI PEMBELAJARAN
+        ========================= */
+        .transcript-section {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .transcript-section h2 {
+            color: #15803d;
+            margin-bottom: 20px;
+        }
+
+        .transcript {
+            background: #f0fdf4;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #15803d;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .transcript p {
+            margin-top: 0;
+            margin-bottom: 22px;
+            text-align: justify;
+        }
+
+        .transcript p:last-child {
+            margin-bottom: 0;
+        }
+
+        .core {
+            margin-top: 30px;
+            padding: 28px;
+            background: #eef6ff;
+            border-left: 6px solid #2563eb;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+
+        .core h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #172554;
+            font-size: 23px;
+        }
+
+        .core ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .core li {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .core li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 0 12px;
+                margin-top: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .transcript, .accessibility, .core {
+                padding: 20px;
+            }
+
+            .transcript p, .accessibility p, .core li {
+                font-size: 16px;
+            }
+
+            .transcript-button, .youtube-button {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🤖 AI Speech-to-Text Ekosistem</h1>
+        <p>Media Pembelajaran Biologi Inklusif - Suksesi Ekologis</p>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <div class="card">
+
+            <!-- VIDEO PEMBELAJARAN -->
+            <h2>🎬 Video Pembelajaran: Suksesi Ekologis (Primer & Sekunder)</h2>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/8ceDE01iWLE" 
+                    title="Ecological Succession-Primary and Secondary"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- TOMBOL BUKA YOUTUBE -->
+            <a class="youtube-button" href="https://youtu.be/8ceDE01iWLE" target="_blank" rel="noopener noreferrer">
+                ▶ Buka Video Langsung di YouTube
+            </a>
+
+            <!-- FITUR AKSESIBILITAS -->
+            <div class="accessibility">
+                <h3>♿ Fitur Aksesibilitas untuk Siswa Tunarungu</h3>
+                <p>
+                    Video pembelajaran dilengkapi dengan transkrip teks untuk membantu siswa tunarungu memahami informasi penting yang disampaikan dalam video.
+                </p>
+                <p>
+                    Klik tombol <strong>"♿ Tampilkan Transkrip"</strong> untuk membaca informasi utama dari video dalam bentuk teks.
+                </p>
+            </div>
+
+            <!-- TOMBOL TRANSKRIP -->
+            <button class="transcript-button" onclick="toggleTranscript()">
+                ♿ Tampilkan Transkrip
+            </button>
+
+            <!-- BAGIAN TRANSKRIP & INTI PEMBELAJARAN -->
+            <div class="transcript-section" id="transcript">
+
+                <h2>📄 Transkrip Video: Suksesi Ekologis</h2>
+
+                <div class="transcript">
+                    <p>
+                        Dunia kita terus berubah. Pulau-pulau baru terbentuk, kebakaran melanda hutan, gunung berapi meletus dan menghancurkan berbagai wilayah. Tidak ada yang tetap sama dan habitat terus berubah.
+                    </p>
+                    <p>
+                        Suksesi ekologis adalah proses di mana suatu komunitas ekologis mengalami perubahan setelah adanya gangguan atau kolonisasi awal habitat baru. Sebagai contoh, Kepulauan Hawaii terbentuk dari aktivitas vulkanik. Dari awal yang penuh gejolak, seiring waktu mereka berubah menjadi pulau-pulau tropis.
+                    </p>
+                    <p>
+                        Ada dua jenis suksesi utama, yaitu suksesi primer dan suksesi sekunder.
+                    </p>
+                    <p>
+                        Suksesi primer terjadi di area baru yang memiliki sedikit atau tidak ada tanah sama sekali. Dengan kata lain, area tersebut hampir sepenuhnya hancur atau baru terbentuk. Sebagai contoh, pulau-pulau baru dapat terbentuk dari aliran lava. Lava tersebut menciptakan daratan baru tanpa tanah. Letusan gunung berapi dapat menghancurkan area yang sangat luas. Ini akan menjadi contoh suksesi primer. Seiring waktu, tanah terbentuk, tanaman mulai tumbuh, dan hutan atau padang rumput mungkin akan kembali. Spesies pertama yang mengkolonisasi lahan baru ini disebut <strong>spesies perintis (pioneer species)</strong>. Lumut kerak (lichen) dan lumut sering kali merupakan spesies perintis.
+                    </p>
+                    <p>
+                        Suksesi sekunder terjadi ketika ekosistem yang ada telah hancur atau terganggu. Besarnya skala peristiwa tersebut lebih kecil dibandingkan dengan suksesi primer. Sebagai contoh, kebakaran hutan dapat menghancurkan area pepohonan dan tanaman yang luas, atau banjir dapat menghancurkan suatu area. Dalam gambar sebelum dan sesudah ini, api menghancurkan tanaman tetapi tanahnya tetap utuh. Dua tahun kemudian, hutan itu telah tumbuh kembali.
+                    </p>
+                    <p>
+                        Berikut cara terjadinya suksesi sekunder:
+                        <br>1. Api menghancurkan pertumbuhan tanaman.
+                        <br>2. Kebakaran tersebut meninggalkan lahan yang kosong tetapi tanah tidak hancur.
+                        <br>3. Rumput dan tanaman lainnya akan tumbuh kembali lebih dulu.
+                        <br>4. Semak-semak kecil dan pepohonan mulai tumbuh di area tersebut.
+                        <br>5. Selanjutnya, pohon-pohon cemara yang tumbuh cepat berkembang sepenuhnya sementara pohon-pohon yang tahan terhadap naungan tumbuh di bawahnya.
+                        <br>6. Pada akhirnya, pohon-pohon berdaun lebar yang lebih besar akan tumbuh menutupi mereka dan ekosistemnya akan serupa namun berbeda dari keadaan awalnya.
+                    </p>
+                    <p>
+                        Gangguan-gangguan ini sebenarnya dapat bermanfaat bagi suatu daerah dalam jangka panjang karena dapat menyebabkan peningkatan keanekaragaman hayati. Pembakaran terkontrol dipraktikkan oleh banyak dinas taman nasional. Kebakaran membantu mengendalikan gulma dan pertumbuhan lainnya serta membantu mengurangi risiko kebakaran hutan, tetapi juga dapat membantu mengembalikan nutrisi dan menyebabkan pertumbuhan tanaman yang lebih diinginkan di masa depan.
+                    </p>
+                    <p>
+                        Jika Anda ingin mengetahui lebih lanjut tentang suksesi, daftar putar ini akan membantu. Dan seperti biasa, terima kasih telah menonton dan MooMooMath mengunggah video matematika atau sains baru setiap hari. Silakan berlangganan dan bagikan.
+                    </p>
+                </div>
+
+                <!-- INTI PEMBELAJARAN -->
+                <div class="core">
+                    <h3>💡 Inti Pembelajaran</h3>
+                    <ul>
+                        <li><strong>Pengertian Suksesi Ekologis:</strong> Proses perubahan struktur komunitas ekologis secara bertahap seiring waktu setelah terjadinya gangguan atau terbentuknya habitat baru [00:00:14].</li>
+                        <li><strong>Suksesi Primer:</strong>
+                            <ul>
+                                <li>Terjadi pada area baru tanpa lapisan tanah awal (misal: akibat aliran lava vulkanik atau terbentuknya pulau baru) [00:00:39, 00:00:50].</li>
+                                <li>Diawali oleh <strong>spesies perintis (pioneer species)</strong> seperti lumut kerak (<em>lichen</em>) dan lumut yang memecah batuan menjadi tanah [00:01:12, 00:01:17].</li>
+                            </ul>
+                        </li>
+                        <li><strong>Suksesi Sekunder:</strong>
+                            <ul>
+                                <li>Terjadi pada ekosistem yang mengalami kerusakan/gangguan, tetapi <em>lapisan tanahnya masih tetap utuh</em> (misal: pasca kebakaran hutan atau banjir) [00:01:22, 00:01:41].</li>
+                                <li>Proses pemulihan berjalan lebih cepat dibanding suksesi primer [00:01:45].</li>
+                            </ul>
+                        </li>
+                        <li><strong>Tahapan Tahap Suksesi Sekunder:</strong>
+                            <br>Tanaman awal hancur ➔ Rumput/tanaman herba tumbuh ➔ Semak & pohon kecil ➔ Pohon pinus/cemara (tumbuh cepat) ➔ Pohon berdaun lebar (klimaks) [00:01:52].
+                        </li>
+                        <li><strong>Manfaat Gangguan Ekologis:</strong> Gangguan alami atau pembersihan terkontrol dapat menstimulasi daur ulang nutrisi tanah serta meningkatkan keanekaragaman hayati ekosistem [00:02:23, 00:02:29].</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        AI Speech-to-Text Ekosistem<br>
+        Media Pembelajaran Biologi Inklusif
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleTranscript() {
+            const transcript = document.getElementById("transcript");
+            const button = document.querySelector(".transcript-button");
+
+            if (transcript.style.display === "none" || transcript.style.display === "") {
+                transcript.style.display = "block";
+                button.innerHTML = "🔽 Sembunyikan Transkrip";
+                transcript.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            } else {
+                transcript.style.display = "none";
+                button.innerHTML = "♿ Tampilkan Transkrip";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
